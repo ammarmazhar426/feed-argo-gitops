@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: feedback-app
+  labels:
+    app: feedback-app
+    managed-by: argocd
