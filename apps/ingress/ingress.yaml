@@ -4,10 +4,16 @@ metadata:
   name: feedback-ingress
   namespace: feedback-app
   annotations:
-    traefik.ingress.kubernetes.io/router.entrypoints: web
+    traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
+    cert-manager.io/cluster-issuer: letsencrypt-prod
 spec:
+  tls:
+    - hosts:
+        - feedback.cloudwithammar.com
+        - api.cloudwithammar.com
+      secretName: feedback-tls
   rules:
-    - host: feedback.local
+    - host: feedback.cloudwithammar.com
       http:
         paths:
           - path: /
@@ -17,7 +23,10 @@ spec:
                 name: frontend-service
                 port:
                   number: 80
-          - path: /api
+    - host: api.cloudwithammar.com
+      http:
+        paths:
+          - path: /
             pathType: Prefix
             backend:
               service:
