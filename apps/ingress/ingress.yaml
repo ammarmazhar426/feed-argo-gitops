@@ -9,11 +9,11 @@ metadata:
 spec:
   tls:
     - hosts:
-        - feedback.cloudwithammar.com
+        - cloudwithammar.com
         - api.cloudwithammar.com
       secretName: feedback-tls
   rules:
-    - host: feedback.cloudwithammar.com
+    - host: cloudwithammar.com
       http:
         paths:
           - path: /
